@@ -1,6 +1,6 @@
 # Faceless Tech Domain System (FTDS)
 
-A public platform for requesting free subdomains under a base domain you control. Users submit requests; an administrator approves them; the backend then creates a DNS record through Cloudflare.
+A public platform for requesting free subdomains under a base domain you control. Users submit requests; the backend immediately attempts to create a real DNS record through Cloudflare. A request is marked active only after Cloudflare confirms successful creation.
 
 > This is a subdomain manager, not a domain registrar. It cannot register or guarantee ownership of `facelesstech.eu.org`. DNS automation only works after the base domain is approved, delegated to a supported authoritative DNS service, and active in Cloudflare.
 
