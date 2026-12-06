@@ -10,8 +10,10 @@ db.function('NOW',()=>new Date().toISOString());
 const pool={
   async query(sql,params=[]){
     const statement=db.prepare(sql);
-    const rows=statement.all(...params);
-    if(rows.length) return {rows:rows.map(r=>({...r})),rowCount:rows.length};
+    if(statement.columns().length){
+      const rows=statement.all(...params);
+      return {rows:rows.map(r=>({...r})),rowCount:rows.length};
+    }
     const info=statement.run(...params);
     return {rows:[],rowCount:Number(info.changes||0)};
   }
