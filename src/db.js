@@ -2,7 +2,7 @@ const fs=require('fs');
 const path=require('path');
 const {DatabaseSync}=require('node:sqlite');
 
-const dataDir=path.join(__dirname,'..','data');
+const dataDir=fs.existsSync('/var/data')?'/var/data':path.join(__dirname,'..','data');
 fs.mkdirSync(dataDir,{recursive:true});
 const db=new DatabaseSync(path.join(dataDir,'faceless-tech.sqlite'));
 db.function('NOW',()=>new Date().toISOString());
