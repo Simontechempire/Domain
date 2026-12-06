@@ -9,7 +9,7 @@ db.function('NOW',()=>new Date().toISOString());
 
 const pool={
   async query(sql,params=[]){
-    const statement=db.prepare(sql);
+    const statement=db.prepare(sql.replace(/\\$(\\d+)/g,'?$1'));
     if(statement.columns().length){
       const rows=statement.all(...params);
       return {rows:rows.map(r=>({...r})),rowCount:rows.length};
